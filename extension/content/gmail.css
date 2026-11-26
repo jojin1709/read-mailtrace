@@ -1,0 +1,47 @@
+/* Neo-Brutalist tracking pill inside Gmail compose toolbar & Sent badges */
+.rm-track-pill {
+  align-items: center;
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0px #000000;
+  color: #000000;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: "Google Sans", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  height: 28px;
+  margin-left: 8px;
+  padding: 0 10px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.rm-track-pill:hover {
+  box-shadow: 3px 3px 0px #000000;
+  transform: translate(-1px, -1px);
+}
+
+.rm-track-pill.rm-track-pill--active {
+  background: #3B5BFD;
+  color: #FFFFFF;
+}
+
+.rm-row-badge {
+  align-items: center;
+  background: #a7f3d0;
+  border: 1.5px solid #000000;
+  border-radius: 999px;
+  color: #000000;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 6px;
+  padding: 1px 8px;
+  vertical-align: middle;
+}
+
+.rm-row-badge.rm-row-badge--seen {
+  background: #D9F94B;
+  color: #000000;
+}

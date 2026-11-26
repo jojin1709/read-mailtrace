@@ -1,0 +1,12 @@
+{
+  "name": "pulsemail-functions",
+  "description": "Tracking pixel endpoint for PulseMail",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.5.0",
+    "firebase-functions": "^5.1.1"
+  }
+}

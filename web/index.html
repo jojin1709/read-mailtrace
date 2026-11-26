@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read Mailtrace</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <section id="login-section" class="login-wrap">
+    <div class="login-card nb-card">
+      <div class="brand brand--login">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="6" fill="#000"/>
+            <path d="M9 26V10h7.5c3.1 0 5 1.6 5 4.3 0 2-1 3.4-2.8 4l3.3 7.7h-4.1l-2.9-7H13v7H9Zm4-10.2h3.1c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6H13v3.2Z" fill="#fff"/>
+            <path d="M22 26l5-16v16h-5Z" fill="#D9F94B"/>
+          </svg>
+        </div>
+        <span class="brand-text">Read Mailtrace</span>
+      </div>
+      <h1>Sign in to your tracker</h1>
+      <p class="login-sub">Connect your Google account to sync your Gmail extension and track real-time opens.</p>
+      <button id="google-login-btn" class="nb-btn nb-btn--blue nb-btn--full" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#fff" d="M21.8 12.23c0-.71-.06-1.4-.18-2.06H12v3.9h5.49a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.05-4.4 3.05-7.48Z"/>
+          <path fill="#fff" fill-opacity=".85" d="M12 22c2.75 0 5.06-.91 6.75-2.47l-3.3-2.56c-.91.61-2.08.97-3.45.97-2.65 0-4.9-1.79-5.7-4.2H2.89v2.64A10 10 0 0 0 12 22Z"/>
+          <path fill="#fff" fill-opacity=".75" d="M6.3 13.74a6 6 0 0 1 0-3.48V7.62H2.89a10 10 0 0 0 0 8.76l3.41-2.64Z"/>
+          <path fill="#fff" fill-opacity=".9" d="M12 6.06c1.5 0 2.84.51 3.9 1.52l2.92-2.92A9.96 9.96 0 0 0 12 2 10 10 0 0 0 2.89 7.62l3.41 2.64c.8-2.41 3.05-4.2 5.7-4.2Z"/>
+        </svg>
+        Continue with Google
+      </button>
+      <p id="auth-error" class="error-text hidden"></p>
+    </div>
+  </section>
+
+  <!-- Dashboard Two-Column Split View -->
+  <div id="dashboard-section" class="dashboard-layout hidden">
+    <!-- Left Sidebar (~30%) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="6" fill="#000"/>
+            <path d="M9 26V10h7.5c3.1 0 5 1.6 5 4.3 0 2-1 3.4-2.8 4l3.3 7.7h-4.1l-2.9-7H13v7H9Zm4-10.2h3.1c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6H13v3.2Z" fill="#fff"/>
+            <path d="M22 26l5-16v16h-5Z" fill="#D9F94B"/>
+          </svg>
+        </div>
+        <span class="brand-text">Read<br/>Mailtrace</span>
+      </div>
+
+      <!-- 2x2 KPI Grid -->
+      <div class="kpi-grid">
+        <div class="nb-card kpi-card kpi-card--blue">
+          <span class="kpi-label">Tracked Emails</span>
+          <div class="kpi-bottom">
+            <strong id="stat-total" class="kpi-value">0</strong>
+            <svg class="kpi-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="nb-card kpi-card kpi-card--coral">
+          <span class="kpi-label">Opened</span>
+          <div class="kpi-bottom">
+            <strong id="stat-opened" class="kpi-value">0</strong>
+            <svg class="kpi-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="nb-card kpi-card kpi-card--white">
+          <span class="kpi-label">Open Rate</span>
+          <div class="kpi-bottom">
+            <strong id="stat-rate" class="kpi-value">0%</strong>
+            <span class="kpi-percent" aria-hidden="true">%</span>
+          </div>
+        </div>
+
+        <div class="nb-card kpi-card kpi-card--white">
+          <span class="kpi-label">Total Opens</span>
+          <div class="kpi-bottom">
+            <strong id="stat-total-opens" class="kpi-value">0</strong>
+            <svg class="kpi-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="13" width="3.5" height="7" stroke="currentColor" stroke-width="2"/>
+              <rect x="10.25" y="9" width="3.5" height="11" stroke="currentColor" stroke-width="2"/>
+              <rect x="16.5" y="5" width="3.5" height="15" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters Card -->
+      <div class="nb-card filters-card">
+        <h2 class="filters-title">Filters</h2>
+        <div class="input-icon-wrap">
+          <svg class="input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+            <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <input id="sidebar-search-input" class="nb-input nb-input--icon" type="search" placeholder="Search subject or recipient..." />
+        </div>
+
+        <div class="filter-pills" role="tablist">
+          <button class="filter-pill active" data-filter="all" type="button">All</button>
+          <button class="filter-pill" data-filter="opened" type="button">Opened</button>
+          <button class="filter-pill" data-filter="unopened" type="button">Unopened</button>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav class="sidebar-nav" aria-label="Secondary navigation">
+        <a href="#reports" id="nav-reports" class="nav-link">Reports</a>
+        <a href="#settings" id="nav-settings" class="nav-link">Settings</a>
+        <a href="#guide" id="nav-guide" class="nav-link">Guide &amp; Status</a>
+      </nav>
+
+      <div class="dev-credit">
+        <div>Developed by <strong>JOJIN JOHN</strong></div>
+        <div class="powered-label">Powered by</div>
+        <div class="powered-badges">
+          <span class="partner-badge" title="Cloudflare Workers">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18.6 15.8H6.2a3.2 3.2 0 0 1-.4-6.37A4.8 4.8 0 0 1 15 8.1a3.8 3.8 0 0 1 3.6 7.7Z" fill="#F38020" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            Cloudflare
+          </span>
+          <span class="partner-badge" title="Firebase Auth & Hosting">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 17.5 7.4 4.2c.1-.6.9-.7 1.2-.2l2.6 4.7 2.8-3.2c.4-.4 1.1-.3 1.2.3L19 17.5l-7 4-7-4Z" fill="#FFCA28" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            Firebase
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Panel (~70%) -->
+    <main class="main-panel nb-card">
+      <div id="pixel-warning" class="nb-notice hidden">
+        <strong>Tracking endpoint offline:</strong> Check your Cloudflare Worker deployment.
+      </div>
+
+      <header class="panel-header">
+        <div>
+          <h1>Email Activity</h1>
+          <p class="panel-subtitle">Real-time read status from your Gmail extension</p>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="input-icon-wrap toolbar-search">
+          <svg class="input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+            <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <input id="search-input" class="nb-input nb-input--icon" type="search" placeholder="Search subject or recipient..." />
+        </div>
+
+        <div id="user-controls" class="toolbar-right">
+          <button id="clear-selected-btn" class="nb-btn nb-btn--coral hidden" type="button">Clear Selected (0)</button>
+          <button id="clear-all-btn" class="nb-btn nb-btn--white hidden" type="button">Clear All</button>
+          <span class="synced-pill">Synced</span>
+          <div class="user-info">
+            <img id="nav-user-avatar" class="user-avatar hidden" alt="" />
+            <span id="nav-user-fallback" class="user-avatar-fallback" aria-hidden="true">U</span>
+            <span id="nav-user-email" class="user-email"></span>
+          </div>
+          <button id="signout-btn" class="nb-btn nb-btn--white" type="button">Sign out</button>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <h3>No tracked emails yet</h3>
+        <p>Open Gmail, compose a message with <strong>Track: ON</strong>, and send it to see live activity here.</p>
+        <a class="nb-btn nb-btn--blue" href="https://mail.google.com" target="_blank" rel="noopener">Open Gmail</a>
+      </div>
+
+      <div id="table-container" class="table-wrap">
+        <table class="activity-table">
+          <thead>
+            <tr>
+              <th class="col-check"><input id="select-all-checkbox" class="nb-checkbox" type="checkbox" aria-label="Select all" /></th>
+              <th>RECIPIENT</th>
+              <th>SUBJECT</th>
+              <th>STATUS</th>
+              <th>SENT</th>
+            </tr>
+          </thead>
+          <tbody id="emails-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Slide-over Detail Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="detail-drawer" class="detail-drawer nb-card hidden" aria-label="Email details">
+    <div class="drawer-top">
+      <button id="drawer-close-btn" class="drawer-close" type="button" aria-label="Close drawer">✕</button>
+    </div>
+
+    <div class="drawer-section">
+      <h3>Open Events Timeline</h3>
+      <ul id="drawer-timeline" class="timeline-list"></ul>
+    </div>
+
+    <div class="drawer-section">
+      <h3>Recipient Profile</h3>
+      <div class="drawer-profile">
+        <span id="drawer-avatar" class="row-avatar">R</span>
+        <div>
+          <div id="drawer-recipient" class="drawer-email"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h3>Detail Info</h3>
+      <dl class="detail-dl">
+        <div>
+          <dt>Subject</dt>
+          <dd id="drawer-subject"></dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd id="drawer-status"></dd>
+        </div>
+        <div>
+          <dt>Link Clicks</dt>
+          <dd id="drawer-clicks"></dd>
+        </div>
+        <div>
+          <dt>Client / Device</dt>
+          <dd id="drawer-client"></dd>
+        </div>
+        <div>
+          <dt>Sent</dt>
+          <dd id="drawer-sent"></dd>
+        </div>
+        <div>
+          <dt>Track ID</dt>
+          <dd id="drawer-trackid" class="mono"></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="drawer-section">
+      <button id="drawer-delete-btn" class="nb-btn nb-btn--coral nb-btn--full" type="button">Delete This Record</button>
+    </div>
+  </aside>
+
+  <!-- Settings Modal -->
+  <div id="settings-backdrop" class="drawer-backdrop hidden"></div>
+  <section id="settings-modal" class="settings-modal settings-modal--wide nb-card hidden" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="settings-head">
+      <div>
+        <h2>Settings</h2>
+        <p class="settings-sub">Manage tracking behavior, notifications, and data retention.</p>
+      </div>
+      <button id="settings-close-btn" class="drawer-close" type="button" aria-label="Close settings">✕</button>
+    </div>
+
+    <div class="settings-group">
+      <h3 class="settings-group-title">Tracking &amp; Alerts</h3>
+      <div class="settings-toggles">
+        <label class="toggle-row">
+          <div>
+            <strong>Track Opens by Default</strong>
+            <span>Enable open tracking automatically on new Gmail drafts</span>
+          </div>
+          <input id="opt-default-opens" class="nb-switch" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <div>
+            <strong>Track Link Clicks</strong>
+            <span>Record when recipients click links in tracked emails</span>
+          </div>
+          <input id="opt-link-clicks" class="nb-switch" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <div>
+            <strong>Desktop Open Notifications</strong>
+            <span>Show a Chrome notification when an email is opened</span>
+          </div>
+          <input id="opt-desktop-notif" class="nb-switch" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <div>
+            <strong>Block Self-Opens</strong>
+            <span>Ignore opens when viewing your own Sent folder</span>
+          </div>
+          <input id="opt-self-block" class="nb-switch" type="checkbox" checked />
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h3 class="settings-group-title">Data Retention Policy</h3>
+      <div class="retention-options retention-options--grid" role="radiogroup" aria-label="Retention duration">
+        <button class="retention-opt" data-days="1" type="button">
+          <strong>24 Hours</strong>
+          <span>1 day</span>
+        </button>
+        <button class="retention-opt active" data-days="7" type="button">
+          <strong>7 Days</strong>
+          <span>Recommended</span>
+        </button>
+        <button class="retention-opt" data-days="30" type="button">
+          <strong>30 Days</strong>
+          <span>1 month</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="settings-group settings-danger">
+      <div>
+        <strong>Danger Zone</strong>
+        <p class="settings-danger-sub">Permanently delete all tracked email records from your account.</p>
+      </div>
+      <button id="settings-clear-all-btn" class="nb-btn nb-btn--coral" type="button">Clear All Data</button>
+    </div>
+
+    <div class="settings-footer">
+      <span id="settings-status" class="settings-status"></span>
+      <button id="save-settings-btn" class="nb-btn nb-btn--blue" type="button">Save Settings</button>
+    </div>
+  </section>
+
+  <!-- Reports Analytics Modal -->
+  <div id="reports-backdrop" class="drawer-backdrop hidden"></div>
+  <section id="reports-modal" class="settings-modal nb-card hidden" role="dialog" aria-modal="true" aria-label="Reports">
+    <div class="settings-head">
+      <div>
+        <h2>Analytics Report</h2>
+        <p class="settings-sub">Summary of opens, clicks, and reader clients.</p>
+      </div>
+      <button id="reports-close-btn" class="drawer-close" type="button" aria-label="Close reports">✕</button>
+    </div>
+    <div id="reports-body" class="reports-body"></div>
+  </section>
+
+  <!-- Guide & Status Modal -->
+  <div id="guide-backdrop" class="drawer-backdrop hidden"></div>
+  <section id="guide-modal" class="settings-modal nb-card hidden" role="dialog" aria-modal="true" aria-label="Guide and Status">
+    <div class="settings-head">
+      <div>
+        <h2>Guide &amp; System Status</h2>
+        <p class="settings-sub">How Read Mailtrace works with Gmail.</p>
+      </div>
+      <button id="guide-close-btn" class="drawer-close" type="button" aria-label="Close guide">✕</button>
+    </div>
+    <div class="guide-body">
+      <div class="guide-row">
+        <span>Cloudflare Worker</span>
+        <strong id="guide-worker-status" class="status-pill status-pill--seen">Checking...</strong>
+      </div>
+      <ul class="guide-list">
+        <li>Open <strong>Gmail</strong> and click <strong>Compose</strong>.</li>
+        <li>Make sure the blue <strong>Track: ON</strong> button is active next to Send.</li>
+        <li>Send your email — <strong>Sent</strong> updates immediately, and <strong>Seen</strong> + <strong>Link Clicks</strong> update automatically when opened.</li>
+      </ul>
+    </div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

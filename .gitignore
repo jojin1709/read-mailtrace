@@ -1,0 +1,17 @@
+# Secrets & local configs
+.env
+.env.*
+*service-account*.json
+*.pem
+*.key
+web/firebase-config.js
+extension/firebase-config.js
+
+# Tooling & build artifacts
+node_modules/
+functions/node_modules/
+.wrangler/
+.firebase/
+firebase-debug.log
+wrangler-debug.log
+.DS_Store

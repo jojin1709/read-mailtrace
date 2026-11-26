@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #FAF9F6;
+  color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-width: 316px;
+  padding: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.pm-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pm-header {
+  align-items: center;
+  border-bottom: 1.5px solid #000000;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+}
+
+.pm-brand {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.pm-logo {
+  display: inline-flex;
+}
+
+.pm-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pm-badge {
+  background: #D9F94B;
+  border: 1.5px solid #000000;
+  border-radius: 999px;
+  color: #000000;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+}
+
+.pm-card {
+  background: #FFFFFF;
+  border: 1.5px solid #000000;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0px #000000;
+  padding: 10px 11px;
+}
+
+.pm-subtitle {
+  color: #3f3f46;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.pm-user-card {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pm-user-name {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.pm-user-email {
+  color: #52525b;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+.pm-switch {
+  cursor: pointer;
+  display: inline-block;
+  flex: none;
+  height: 20px;
+  position: relative;
+  width: 36px;
+}
+
+.pm-switch input {
+  display: none;
+}
+
+.pm-slider {
+  background: #e4e4e7;
+  border: 1.5px solid #000000;
+  border-radius: 999px;
+  inset: 0;
+  position: absolute;
+  transition: 0.15s;
+}
+
+.pm-slider::before {
+  background: #000000;
+  border-radius: 50%;
+  content: "";
+  height: 13px;
+  left: 2px;
+  position: absolute;
+  top: 2px;
+  transition: 0.15s;
+  width: 13px;
+}
+
+.pm-switch input:checked + .pm-slider {
+  background: #D9F94B;
+}
+
+.pm-switch input:checked + .pm-slider::before {
+  transform: translateX(16px);
+}
+
+.pm-section-head {
+  align-items: center;
+  color: #3f3f46;
+  display: flex;
+  font-size: 10.5px;
+  font-weight: 700;
+  justify-content: space-between;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+.pm-link-btn {
+  background: none;
+  border: none;
+  color: #3B5BFD;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0;
+}
+
+.pm-link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Single clean card container for activity rows (not bulky per-row boxes) */
+.pm-list {
+  background: #FFFFFF;
+  border: 1.5px solid #000000;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0px #000000;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  max-height: 196px;
+  overflow-y: auto;
+}
+
+.pm-list-item {
+  align-items: center;
+  border-bottom: 1px solid #e4e4e7;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.pm-list-item:last-child {
+  border-bottom: none;
+}
+
+.pm-item-main {
+  min-width: 0;
+}
+
+.pm-item-subject {
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-item-recipient {
+  color: #3B5BFD;
+  font-size: 11px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-open-pill {
+  background: #a7f3d0;
+  border: 1.5px solid #000000;
+  border-radius: 999px;
+  color: #000000;
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+}
+
+.pm-open-pill--read {
+  background: #D9F94B;
+  border: 1.5px solid #000000;
+  color: #000000;
+}
+
+.pm-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.pm-btn {
+  border: 1.5px solid #000000;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0px #000000;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 12px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  width: 100%;
+}
+
+.pm-btn:active {
+  box-shadow: 0 0 0 #000000;
+  transform: translate(2px, 2px);
+}
+
+.pm-btn--primary {
+  background: #3B5BFD;
+  color: #FFFFFF;
+}
+
+.pm-btn--danger {
+  background: #FF7A59;
+  color: #000000;
+  flex: none;
+  width: auto;
+}
+
+.pm-credit {
+  color: #52525b;
+  font-size: 10.5px;
+  padding-top: 2px;
+  text-align: center;
+}
+
+.pm-credit strong {
+  color: #000000;
+}

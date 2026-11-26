@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Read Mailtrace – Email Tracker",
+  "version": "1.0.0",
+  "author": "JOJIN JOHN",
+  "description": "Custom Gmail email open tracker developed by JOJIN JOHN. Powered by Firebase Auth & Cloudflare Workers.",
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "128": "images/icon-128.png"
+  },
+  "action": {
+    "default_icon": "images/icon-32.png",
+    "default_title": "Read Mailtrace",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["firebase-config.js", "content/gmail.js"],
+      "css": ["content/gmail.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.web.app/*",
+        "*://*.firebaseapp.com/*",
+        "http://localhost/*"
+      ],
+      "js": ["content/auth-bridge.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "declarativeNetRequestWithHostAccess",
+    "notifications",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://*.workers.dev/*",
+    "https://*.cloudfunctions.net/*",
+    "https://firestore.googleapis.com/*",
+    "https://securetoken.googleapis.com/*",
+    "*://*.web.app/*",
+    "*://*.firebaseapp.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

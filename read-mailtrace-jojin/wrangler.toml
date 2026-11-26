@@ -1,0 +1,10 @@
+name = "read-mailtrace-pixel"
+main = "index.js"
+compatibility_date = "2024-09-23"
+
+[vars]
+FIREBASE_PROJECT_ID = "read-mailtrace"
+
+[[kv_namespaces]]
+binding = "TRACKER_KV"
+id = "39cc4176ca3941c294a680e94738c6ff"

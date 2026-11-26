@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Read Mailtrace</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="pm-shell">
+    <header class="pm-header">
+      <div class="pm-brand">
+        <span class="pm-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="6" fill="#000"/>
+            <path d="M9 26V10h7.5c3.1 0 5 1.6 5 4.3 0 2-1 3.4-2.8 4l3.3 7.7h-4.1l-2.9-7H13v7H9Zm4-10.2h3.1c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6H13v3.2Z" fill="#fff"/>
+            <path d="M22 26l5-16v16h-5Z" fill="#D9F94B"/>
+          </svg>
+        </span>
+        <span class="pm-title">Read Mailtrace</span>
+      </div>
+      <span class="pm-badge">v1.0</span>
+    </header>
+
+    <section id="auth-view" class="pm-card hidden">
+      <p class="pm-subtitle">Sign in with Google on your Read Mailtrace dashboard to track Gmail opens.</p>
+      <button id="google-signin-btn" class="pm-btn pm-btn--primary" type="button">
+        Continue with Google
+      </button>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="pm-card pm-user-card">
+        <div class="pm-user-meta">
+          <div id="user-name" class="pm-user-name">User</div>
+          <div id="user-email" class="pm-user-email"></div>
+        </div>
+        <label class="pm-switch" title="Enable tracking">
+          <input id="tracking-toggle" type="checkbox" checked />
+          <span class="pm-slider"></span>
+        </label>
+      </div>
+
+      <div class="pm-section-head">
+        <span>Recent Activity</span>
+        <button id="refresh-btn" class="pm-link-btn" type="button">Refresh</button>
+      </div>
+      <ul id="email-list" class="pm-list"></ul>
+
+      <footer class="pm-footer">
+        <button id="open-dashboard-btn" class="pm-btn pm-btn--primary" type="button">Open Dashboard</button>
+        <button id="signout-btn" class="pm-btn pm-btn--danger" type="button">Sign out</button>
+      </footer>
+    </section>
+
+    <div class="pm-credit">Developed by <strong>JOJIN JOHN</strong></div>
+  </div>
+
+  <script src="../firebase-config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
