@@ -41,6 +41,7 @@ https://read-mailtraces.web.app
 - [Architecture](#architecture)
 - [Project Structure](#project-structure)
 - [Security Controls](#security-controls)
+- [License](#license)
 - [Common Questions](#common-questions)
   - [Can I use this on the free Firebase Spark plan?](#can-i-use-this-on-the-free-firebase-spark-plan)
   - [Does viewing my own Sent folder trigger false opens?](#does-viewing-my-own-sent-folder-trigger-false-opens)
@@ -149,6 +150,15 @@ flowchart TD
 - **Input &amp; Redirect Validation**: `trackId` and `uid` are validated against `^[a-zA-Z0-9_-]{6,128}$`; `/click` permits only `http:` and `https:` destinations.
 - **Unauthenticated Write Protection**: `/track` and `/click` update only existing records created by an authenticated `POST /emails` request.
 - **XSS &amp; Clickjacking Prevention**: All DOM rendering uses `.textContent` (no `innerHTML`), paired with `Content-Security-Policy` and `X-Frame-Options: DENY` headers in `firebase.json`.
+
+See [SECURITY.md](./SECURITY.md) for responsible disclosure.
+
+## License
+
+**Read Mailtrace** is licensed under a **Source-Available Use-Only License** ([LICENSE](./LICENSE)).
+
+- You **may** view and use the unmodified software for personal use.
+- You **may not** modify, create derivative works, or redistribute this software without written permission from **JOJIN JOHN**.
 
 ## Common Questions
 
