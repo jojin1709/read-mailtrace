@@ -1,0 +1,35 @@
+name: Release Chrome Extension
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package extension ZIP
+        run: |
+          mkdir -p dist/extension-build
+          cp -r extension/* dist/extension-build/
+          if [ ! -f dist/extension-build/firebase-config.js ] && [ -f dist/extension-build/firebase-config.example.js ]; then
+            cp dist/extension-build/firebase-config.example.js dist/extension-build/firebase-config.js
+          fi
+          (cd dist/extension-build && zip -r ../read-mailtrace-extension.zip .)
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}
+          name: "Read Mailtrace ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}"
+          files: dist/read-mailtrace-extension.zip
+          generate_release_notes: true
