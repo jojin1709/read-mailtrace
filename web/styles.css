@@ -319,6 +319,34 @@ body {
   color: #000000;
 }
 
+.dev-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.linkedin-pill {
+  align-items: center;
+  background: #0A66C2;
+  border: 1.5px solid #000000;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0px #000000;
+  color: #FFFFFF;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 700;
+  gap: 5px;
+  padding: 3px 8px;
+  text-decoration: none;
+}
+
+.linkedin-pill:hover {
+  box-shadow: 3px 3px 0px #000000;
+  transform: translate(-1px, -1px);
+}
+
 .powered-label {
   color: #52525b;
   font-size: 10px;

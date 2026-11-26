@@ -187,5 +187,7 @@ Yes. Firebase Web App `firebaseConfig` values are public client identifiers requ
 ---
 
 <div align="center">
-  <strong>Developed by JOJIN JOHN</strong> &bull; Powered by Cloudflare &amp; Firebase
+  <strong>Developed by <a href="https://www.linkedin.com/in/jojin-john/">JOJIN JOHN</a></strong> &bull;
+  <a href="https://www.linkedin.com/in/jojin-john/">LinkedIn</a> &bull;
+  Powered by Cloudflare &amp; Firebase
 </div>
