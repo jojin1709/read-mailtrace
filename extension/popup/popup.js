@@ -10,7 +10,7 @@
 
   function openWebApp() {
     const url = globalThis.APP_CONFIG?.webAppUrl;
-    if (!url || url.includes("YOUR_PROJECT_ID")) {
+    if (!url || url.includes("YOUR_PROJECT_ID") || url.includes("YOUR_HOSTING_DOMAIN")) {
       alert("Please set webAppUrl in extension/firebase-config.js first.");
       return;
     }

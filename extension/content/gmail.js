@@ -179,7 +179,7 @@
       e.stopPropagation();
       if (!authUser?.uid) {
         const webUrl = globalThis.APP_CONFIG?.webAppUrl;
-        if (webUrl && !webUrl.includes("YOUR_PROJECT_ID")) {
+        if (webUrl && !webUrl.includes("YOUR_PROJECT_ID") && !webUrl.includes("YOUR_HOSTING_DOMAIN")) {
           window.open(webUrl, "_blank", "noopener");
         }
         return;

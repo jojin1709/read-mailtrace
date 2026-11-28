@@ -1,15 +1,16 @@
-// Copy this file to firebase-config.js and fill in your own Firebase Web App config.
+// Default public client configuration for Read Mailtrace.
+// Replace with your own Firebase/Worker values only if self-hosting a separate instance.
 const APP_CONFIG = {
   firebase: {
-    apiKey: "YOUR_FIREBASE_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyA5Ce_DQsFAQlrHx5oyFLU4wTJHV2WSfuo",
+    authDomain: "read-mailtrace.firebaseapp.com",
+    projectId: "read-mailtrace",
+    storageBucket: "read-mailtrace.firebasestorage.app",
+    messagingSenderId: "850541284294",
+    appId: "1:850541284294:web:7ed3b4c5665eed432cc0c7"
   },
-  webAppUrl: "https://YOUR_HOSTING_DOMAIN.web.app",
-  workerBaseUrl: "https://your-worker.workers.dev"
+  webAppUrl: "https://read-mailtraces.web.app",
+  workerBaseUrl: "https://read-mailtrace-pixel.jojin-cs-tinos.workers.dev"
 };
 
 if (typeof globalThis !== "undefined") {
